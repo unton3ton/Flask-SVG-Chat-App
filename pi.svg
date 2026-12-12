@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#080808" font-size="116.9921875%"/>
+    </marker>
+  </defs>
+
+  <g id="background">
+    <path d="M0 324H1024V700H0Z" fill="#fff"/>
+  </g>
+
+  <g id="flow-connections" fill="none" stroke="#111" stroke-linejoin="round" marker-end="url(#arrowhead)" stroke-width="1">
+    <path d="M130 403H136Q142 403 142 408V410H149"/>
+    <path d="M131 454H142V451H149"/>
+    <path d="M273 442H288"/>
+    <path d="M434 442H449"/>
+    <path d="M552 473V491Q552 496 557 496H616Q621 496 621 501V516"/>
+    <path d="M681 519V490Q681 484 687 484H711Q716 484 716 479V452"/>
+    <path d="M767 434H794"/>
+    <path d="M64 493Q63 496 63 501V549Q63 554 68 554H596"/>
+    <path d="M207 660H251"/>
+    <path d="M386 660H437"/>
+    <path d="M587 646H834Q840 646 840 640V575Q840 569 846 569H907"/>
+    <path d="M969 465V357Q969 351 964 351H135" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <g id="embedding-feedback">
+    <path d="M816 466Q807 466 807 476V628Q807 635 800 635H625Q618 635 618 628V616Q618 607 609 607H126Q120 607 120 613V638" fill="none" stroke="#222" stroke-dasharray="1 2" marker-end="url(#arrowhead)" stroke-width="1"/>
+  </g>
+
+  <g id="keyboard-surface">
+    <path d="M9 351C9 345 36 340 70 340S131 345 131 351V404C131 410 104 415 70 415S9 410 9 404Z" fill="#f5f5f5" stroke="#aaa" stroke-width="1"/>
+    <path d="M9 351C9 345 36 340 70 340S131 345 131 351 104 361 70 361 9 357 9 351Z" fill="#f5f5f5" stroke="#aaa" stroke-width="1"/>
+    <path d="M9 404C9 410 36 415 70 415S131 410 131 404" fill="none" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="pan-area-tolerance">
+    <path d="M8 437H132V493H8Z" fill="#eee" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="token-preparation">
+    <path d="M151 410H273V476H151Z" fill="#f7f7f7" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="frozen-model-selection">
+    <path d="M292 410H434V474H292Z" fill="#f7f7f7" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="configuration-prior">
+    <path d="M451 410H557V473H451Z" fill="#f7f7f7" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="api-agent">
+    <path d="M682 417H767V450H682Z" fill="#f7f7f7" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="item-queue-extension">
+    <path d="M797 407H937V465H797Z" fill="#eee" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="system-context">
+    <path d="M600 519H733V579H600Z" fill="#f5f5f5" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="embedding-vectors">
+    <path d="M911 523H1016V593H911Z" fill="#f5f5f5" stroke="#aaa" stroke-width="1"/>
+  </g>
+
+  <g id="embedding-collection">
+    <g id="embedding-collection-connection">
+      <path d="M969 465V523" fill="none" stroke="#111" marker-end="url(#arrowhead)" stroke-width="1"/>
+    </g>
+    <g id="embedding-vector">
+      <path d="M64 639H207V690H64Z" fill="#eee" stroke="#aaa" stroke-width="1"/>
+    </g>
+    <g id="prior-configuration-search">
+      <path d="M253 625H386V691H253Z" fill="#f5f5f5" stroke="#aaa" stroke-width="1"/>
+    </g>
+    <g id="system-context-vector">
+      <path d="M440 626H587V693H440Z" fill="#f5f5f5" stroke="#aaa" stroke-width="1"/>
+    </g>
+  </g>
+
+  <g id="filter-annotation">
+    <path d="M511 599H586V613H511Z" fill="#eee"/>
+  </g>
+
+  <g id="text" fill="#222" font-family="Arial, Helvetica, sans-serif" font-size="10" text-anchor="middle">
+    <text x="70" y="373" data-ocr="Локальный веертельный-1954">
+      <tspan x="70">Локальный</tspan>
+      <tspan x="70" dy="14">веерный-1954</tspan>
+    </text>
+    <text x="70" y="466" data-ocr="Запрос пользователя">Запрос пользователя</text>
+    <text x="212" y="431" data-ocr="Поиск релевантного контектора проекта">
+      <tspan x="212">Поиск релевантного</tspan>
+      <tspan x="212" dy="14">контектора проекта</tspan>
+    </text>
+    <text x="363" y="438" data-ocr="Отбор наиболее подходящих фрагментов">
+      <tspan x="363">Отбор наиболее</tspan>
+      <tspan x="363" dy="14">подходящих фрагментов</tspan>
+    </text>
+    <text x="504" y="438" data-ocr="Формирование Prior Context">
+      <tspan x="504">Формирование</tspan>
+      <tspan x="504" dy="14">Prior Context</tspan>
+    </text>
+    <text x="724" y="436" data-ocr="Pi Agent /">Pi Agent /</text>
+    <text x="867" y="433" data-ocr="Ответ или измененные кода проекта">
+      <tspan x="867">Ответ или измененные</tspan>
+      <tspan x="867" dy="14">кода проекта</tspan>
+    </text>
+    <text x="666" y="541" data-ocr="System Context LLM">
+      <tspan x="666">System Context</tspan>
+      <tspan x="666" dy="14">LLM</tspan>
+    </text>
+    <text x="964" y="554" data-ocr="Векторяция Embeddings">
+      <tspan x="964">Векторяция</tspan>
+      <tspan x="964" dy="14">Embeddings</tspan>
+    </text>
+    <text x="136" y="648" data-ocr="Локальный проект исходный код, конфии, документация">
+      <tspan x="136">Локальный проект</tspan>
+      <tspan x="136" dy="14">исходный код, конфии,</tspan>
+      <tspan x="136" dy="14">документация</tspan>
+    </text>
+    <text x="319" y="656" data-ocr="Pi Prior сканирование файлов">
+      <tspan x="319">Pi Prior</tspan>
+      <tspan x="319" dy="14">сканирование файлов</tspan>
+    </text>
+    <text x="513" y="656" data-ocr="Разбищение содержимного на смыслове фрагментов">
+      <tspan x="513">Разбищение содержимного</tspan>
+      <tspan x="513" dy="14">на смыслове фрагментов</tspan>
+    </text>
+    <text x="548" y="609" data-ocr="изменения файлов">изменения файлов</text>
+  </g>
+</svg>

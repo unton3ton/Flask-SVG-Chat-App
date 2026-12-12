@@ -1,0 +1,404 @@
+<!-- templates/index.html -->
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlimited SVG · чат</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FD971F'/%3E%3Cpath d='M8 22C12 10 20 10 24 22' stroke='%23272822' stroke-width='3' fill='none'/%3E%3Ccircle cx='8' cy='22' r='3' fill='%23272822'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%23272822'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FBF6EC; --panel:#FFFFFF; --ink:#272822; --muted:#8B8672;
+  --orange:#FD971F; --orange-deep:#E07B00; --orange-soft:#FFF1DC; --orange-border:#FFD9A3;
+  --green:#A6E22E; --green-ink:#5F8A00; --pink:#F92672; --blue:#66D9EF; --blue-ink:#0E7C99;
+  --yellow:#E6DB74; --purple:#AE81FF;
+  --code-bg:#272822; --code-head:#1E1F1A; --code-ink:#F8F8F2;
+  --border:#EFE6D4; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink); font:15px/1.55 -apple-system,"Segoe UI",Roboto,"Ubuntu Sans",Ubuntu,Arial,sans-serif;
+  background:
+    radial-gradient(900px 320px at 85% -80px, rgba(253,151,31,.14), transparent 60%),
+    radial-gradient(700px 300px at -10% 110%, rgba(174,129,255,.07), transparent 60%),
+    var(--bg);
+  display:flex; flex-direction:column;
+}
+header{
+  position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px;
+  padding:12px 20px; background:rgba(255,255,255,.85); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.logo{width:38px;height:38px;flex:none}
+header h1{margin:0;font-size:17px;letter-spacing:.2px}
+header .sub{font-size:12px;color:var(--muted)}
+header .sub code{color:var(--orange-deep);font-family:"JetBrains Mono","Fira Code",Consolas,monospace;font-size:11px}
+.pill{
+  margin-left:auto; display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
+  padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:#fff; white-space:nowrap;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);animation:pulse 1.2s infinite}
+.pill.ready .dot{background:var(--green);animation:none;box-shadow:0 0 0 3px rgba(166,226,46,.25)}
+.pill.error .dot{background:var(--pink);animation:none;box-shadow:0 0 0 3px rgba(249,38,114,.2)}
+@keyframes pulse{50%{opacity:.35}}
+#modelBanner{
+  display:none; margin:10px auto 0; max-width:880px; width:calc(100% - 32px);
+  background:#FFF0F5; border:1px solid #F9C2D6; color:#B01356; border-radius:12px; padding:10px 14px; font-size:13px;
+}
+main{flex:1; overflow-y:auto; padding:22px 16px 12px; scroll-behavior:smooth}
+#wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#empty{
+  margin:6vh auto 0; text-align:center; max-width:560px; background:var(--panel);
+  border:1px solid var(--border); border-radius:20px; padding:36px 28px;
+  box-shadow:0 8px 30px rgba(39,40,34,.06);
+}
+#empty .big{width:74px;height:74px;margin-bottom:10px}
+#empty h2{margin:6px 0 8px;font-size:20px}
+#empty p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--orange-soft);border:1px solid var(--orange-border);color:var(--orange-deep)}
+.msg{display:flex}
+.msg.user{justify-content:flex-end}
+.bubble{max-width:min(640px,92%);border-radius:var(--radius);padding:12px 14px}
+.user .bubble{background:var(--orange-soft);border:1px solid var(--orange-border);border-bottom-right-radius:4px}
+.bot  .bubble{background:var(--panel);border:1px solid var(--border);border-bottom-left-radius:4px;box-shadow:0 3px 14px rgba(39,40,34,.05);width:min(640px,92%)}
+.user img{display:block;max-width:240px;max-height:200px;border-radius:9px;border:1px solid var(--orange-border)}
+.fname{font-size:12px;color:var(--muted);margin-top:7px;word-break:break-all}
+.working{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.spin{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid var(--orange-border);border-top-color:var(--orange);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.working .stopBtn{margin-left:auto;padding:4px 10px;font-size:12px}
+.working .stopBtn:hover:not(:disabled){border-color:var(--pink);color:var(--pink)}
+.working .stopBtn:disabled{opacity:.5;cursor:default}
+.preview{
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;justify-content:center;
+  background:repeating-conic-gradient(#F4EEE1 0 25%, #fff 0 50%) 0 0/16px 16px;
+}
+.preview img{max-width:100%;max-height:340px;display:block}
+.metaRow{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:9px 2px}
+.metaRow b{color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:600;
+  border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;transition:.15s;
+}
+.btn:hover{border-color:var(--orange);color:var(--orange-deep)}
+.btn.primary{background:linear-gradient(135deg,#FFAE4D,var(--orange));border-color:var(--orange-deep);color:#272822}
+.btn.primary:hover{filter:brightness(1.06);color:#272822}
+.note{margin-top:9px;font-size:12.5px;border-radius:9px;padding:8px 11px}
+.note.warn{background:#FDF9E3;border:1px solid var(--yellow);color:#7A6D1F}
+.note.err{background:#FFF0F5;border:1px solid #F9C2D6;color:#B01356}
+.note a{color:var(--blue-ink)}
+.codeWrap{margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid #171813}
+.codeHead{display:flex;align-items:center;justify-content:space-between;background:var(--code-head);color:#9C9A8C;font-size:12px;padding:7px 12px}
+.codeHead .dots{display:flex;gap:5px;margin-right:8px}
+.codeHead .dots i{width:9px;height:9px;border-radius:50%;display:block}
+.codeHead button{background:none;border:1px solid #45463C;color:#CFCDBF;border-radius:7px;font-size:11.5px;padding:3px 9px;cursor:pointer}
+.codeHead button:hover{border-color:var(--orange);color:var(--orange)}
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:12px 14px;max-height:340px;overflow:auto;
+    font:12px/1.6 "JetBrains Mono","Fira Code",Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+pre .t{color:#F92672} pre .a{color:#A6E22E} pre .s{color:#E6DB74} pre .c{color:#75715E}
+footer{
+  position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);
+  border-top:1px solid var(--border);padding:10px 16px 12px;
+}
+#composer{max-width:880px;margin:0 auto}
+#attachChip{
+  display:none;align-items:center;gap:10px;background:var(--orange-soft);border:1px solid var(--orange-border);
+  border-radius:11px;padding:6px 10px;margin-bottom:8px;width:fit-content;max-width:100%;
+}
+#attachChip img{width:42px;height:42px;object-fit:cover;border-radius:7px;border:1px solid var(--orange-border)}
+#chipName{font-size:12.5px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chipRemove{border:none;background:none;color:var(--pink);font-size:17px;cursor:pointer;line-height:1}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#attachBtn{
+  width:42px;height:42px;flex:none;border-radius:11px;border:1.5px dashed var(--orange);background:#fff;
+  color:var(--orange-deep);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+#attachBtn:hover{background:var(--orange-soft)}
+.hint{flex:1;min-width:180px;font-size:12.5px;color:var(--muted)}
+.setting{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:600}
+.setting input[type=number]{
+  width:82px;padding:7px 8px;border:1px solid var(--border);border-radius:9px;font:600 13px inherit;color:var(--ink);background:#fff;
+}
+.setting input[type=number]:focus{outline:2px solid var(--orange-border);border-color:var(--orange)}
+.setting input[type=range]{accent-color:var(--orange);width:90px}
+#tempVal{color:var(--orange-deep);min-width:22px;text-align:center}
+#sendBtn{
+  padding:10px 20px;border-radius:11px;border:1px solid var(--orange-deep);font-weight:700;font-size:14px;cursor:pointer;
+  background:linear-gradient(135deg,#FFAE4D,var(--orange));color:#272822;transition:.15s;
+}
+#sendBtn:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+#sendBtn:disabled{opacity:.45;cursor:not-allowed}
+#dropOverlay{
+  position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  background:rgba(253,151,31,.13);backdrop-filter:blur(3px);
+}
+#dropOverlay .frame{
+  border:3px dashed var(--orange);border-radius:24px;padding:48px 70px;background:rgba(255,255,255,.9);
+  font-size:20px;font-weight:700;color:var(--orange-deep);text-align:center;
+}
+#toast{
+  position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;
+  background:var(--code-bg);color:var(--code-ink);font-size:13px;padding:9px 18px;border-radius:999px;
+  border:1px solid var(--orange);transition:.25s;pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#E4D9C3;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+@media (max-width:640px){ .hint{display:none} header .sub{display:none} }
+</style>
+</head>
+<body>
+
+<div id="dropOverlay"><div class="frame">Отпустите изображение здесь<br><span style="font-size:13px;font-weight:500">PNG · JPG · WebP · BMP · GIF</span></div></div>
+
+<header>
+  <svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#FD971F"/><path d="M8 22C12 10 20 10 24 22" stroke="#272822" stroke-width="3" fill="none"/><circle cx="8" cy="22" r="3" fill="#272822"/><circle cx="24" cy="22" r="3" fill="#272822"/></svg>
+  <div>
+    <h1>Unlimited SVG</h1>
+    <div class="sub">чат: картинка → редактируемый SVG · <code>baidu/Unlimited-SVG</code> · локально</div>
+  </div>
+  <div class="pill" id="statusPill"><span class="dot"></span><span id="statusText">Загрузка модели…</span></div>
+</header>
+
+<div id="modelBanner"></div>
+
+<main id="chat">
+  <div id="wrap">
+    <div id="empty">
+      <svg class="big" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#FFF1DC" stroke="#FFD9A3" stroke-width="2"/><path d="M16 44C24 20 40 20 48 44" stroke="#FD971F" stroke-width="4" fill="none"/><rect x="11" y="39" width="10" height="10" rx="2" fill="#272822"/><rect x="43" y="39" width="10" height="10" rx="2" fill="#272822"/><circle cx="32" cy="25" r="4" fill="#F92672"/></svg>
+      <h2>Перетащите картинку — получите SVG</h2>
+      <p>Модель перерисовывает изображение как настоящий векторный код: слои, контуры и текст,
+         которые можно редактировать. Результат можно посмотреть, скопировать и скачать.</p>
+      <div class="chips">
+        <span class="chip">PNG / JPG / WebP</span><span class="chip">до 25 МБ</span>
+        <span class="chip">drag&amp;drop и Ctrl+V</span><span class="chip">100% локально</span>
+      </div>
+    </div>
+    <div id="messages" style="display:contents"></div>
+  </div>
+</main>
+
+<footer>
+  <div id="composer">
+    <div id="attachChip">
+      <img id="chipThumb" alt=""><span id="chipName"></span>
+      <button id="chipRemove" title="Убрать">×</button>
+    </div>
+    <div class="row">
+      <button id="attachBtn" title="Прикрепить изображение">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.4 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+      </button>
+      <div class="hint">Прикрепите изображение, перетащите его в окно или вставьте из буфера (Ctrl+V). Enter — отправить.</div>
+      <label class="setting" title="Максимум новых токенов. Сложные картинки могут требовать >10 000 токенов.">
+        Токены <input id="maxTokens" type="number" min="1024" max="30000" step="512" value="30000">
+      </label>
+      <label class="setting" title="Temperature: 0 — точно по картинке (схемы, логотипы, CAD); 0.5–0.8 — фотографии.">
+        Креативность <input id="temperature" type="range" min="0" max="0.8" step="0.1" value="0"><span id="tempVal">0</span>
+      </label>
+      <button id="sendBtn" disabled>В SVG →</button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const chat = $("#chat"), messages = $("#messages"), empty = $("#empty");
+const fileInput = $("#fileInput"), sendBtn = $("#sendBtn");
+const maxTokensEl = $("#maxTokens"), tempEl = $("#temperature");
+let attached = null, chipUrl = null, dragDepth = 0;
+
+/* ---------- настройки: запоминаем между сессиями ---------- */
+for (const [el, key, def] of [[maxTokensEl,"unsvg_tokens","30000"],[tempEl,"unsvg_temp","0"]]) {
+  el.value = localStorage.getItem(key) ?? def;
+  el.addEventListener("change", () => localStorage.setItem(key, el.value));
+}
+const syncTemp = () => $("#tempVal").textContent = (+tempEl.value).toFixed(1);
+tempEl.addEventListener("input", syncTemp); syncTemp();
+
+/* ---------- статус модели (+ VRAM и очередь в подсказке) ---------- */
+async function pollHealth(){
+  try{
+    const h = await (await fetch("/api/health")).json();
+    const pill = $("#statusPill"), banner = $("#modelBanner");
+    pill.className = "pill " + (h.status === "ready" ? "ready" : h.status === "error" ? "error" : "");
+    $("#statusText").textContent = h.status === "ready"
+      ? (h.device ? h.device.split("·")[0].trim() : "Готово")
+      : h.status === "error" ? "Ошибка модели" : "Загрузка модели…";
+    pill.title = h.detail || "";
+    if (h.vram) pill.title += ` · VRAM ${h.vram.used_mb}/${h.vram.total_mb} МБ`;
+    if (h.queue) pill.title += ` · в очереди: ${h.queue}`;
+    banner.style.display = h.status === "error" ? "block" : "none";
+    banner.textContent = h.status === "error" ? h.detail : "";
+  }catch(e){ /* сервер перезапускается — подождём */ }
+}
+pollHealth(); setInterval(pollHealth, 5000);
+
+/* ---------- прикрепление файла ---------- */
+function setFile(file){
+  if (!file) return;
+  if (!file.type.startsWith("image/")) return toast("Нужен файл-изображение");
+  if (file.size > 25*1024*1024) return toast("Файл больше 25 МБ");
+  attached = file;
+  if (chipUrl) URL.revokeObjectURL(chipUrl);
+  chipUrl = URL.createObjectURL(file);
+  $("#chipThumb").src = chipUrl;
+  $("#chipName").textContent = file.name || "изображение из буфера";
+  $("#attachChip").style.display = "flex";
+  sendBtn.disabled = false;
+}
+function clearFile(){
+  attached = null; sendBtn.disabled = true;
+  $("#attachChip").style.display = "none";
+  if (chipUrl) URL.revokeObjectURL(chipUrl);
+  chipUrl = null; fileInput.value = "";
+}
+$("#attachBtn").onclick = () => fileInput.click();
+fileInput.onchange = () => setFile(fileInput.files[0]);
+$("#chipRemove").onclick = clearFile;
+
+window.addEventListener("dragenter", e => { e.preventDefault(); if (++dragDepth === 1) $("#dropOverlay").style.display = "flex"; });
+window.addEventListener("dragleave", e => { e.preventDefault(); if (--dragDepth <= 0) { dragDepth = 0; $("#dropOverlay").style.display = "none"; } });
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => {
+  e.preventDefault(); dragDepth = 0; $("#dropOverlay").style.display = "none";
+  setFile(e.dataTransfer.files[0]);
+});
+document.addEventListener("paste", e => {
+  for (const item of e.clipboardData?.items || [])
+    if (item.type.startsWith("image/")) { setFile(item.getAsFile()); break; }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && attached && !sendBtn.disabled) send(); });
+
+/* ---------- helpers ---------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function highlightSvg(src){
+  if (src.length > 150000) return esc(src);           // очень длинный код — без подсветки
+  let s = esc(src);
+  s = s.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="c">$1</span>');
+  s = s.replace(/(&lt;\/?)([A-Za-z][\w:-]*)/g, '$1<span class="t">$2</span>');
+  s = s.replace(/([\w:-]+)(=)(&quot;[\s\S]*?&quot;)/g, '<span class="a">$1</span>$2<span class="s">$3</span>');
+  return s;
+}
+const fmtTime = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+const fmtSize = b => b > 1048576 ? (b/1048576).toFixed(1)+" МБ" : (b/1024).toFixed(1)+" КБ";
+function scrollBottom(){ chat.scrollTop = chat.scrollHeight; }
+function toast(text){
+  const t = $("#toast"); t.textContent = text; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function addMsg(cls){
+  empty.style.display = "none";
+  const msg = document.createElement("div");
+  msg.className = "msg " + cls;
+  msg.innerHTML = '<div class="bubble"></div>';
+  messages.appendChild(msg); scrollBottom();
+  return msg.firstChild;
+}
+
+/* ---------- отправка и опрос задачи ---------- */
+async function send(){
+  if (!attached) return;
+  const file = attached;
+  const userBubble = addMsg("user");
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(file);
+  userBubble.appendChild(img);
+  const cap = document.createElement("div");
+  cap.className = "fname";
+  cap.textContent = `${file.name || "из буфера"} · токены ${maxTokensEl.value} · t=${(+tempEl.value).toFixed(1)}`;
+  userBubble.appendChild(cap);
+  clearFile();
+
+  const botBubble = addMsg("bot");
+  botBubble.innerHTML = '<div class="working"><span class="spin"></span><span>Отправляем…</span></div>';
+  const fd = new FormData();
+  fd.append("image", file);
+  fd.append("max_new_tokens", maxTokensEl.value);
+  fd.append("temperature", tempEl.value);
+  try{
+    const res = await fetch("/api/generate", {method:"POST", body:fd});
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Ошибка сервера");
+    pollJob(data.job_id, botBubble);
+  }catch(err){ renderError(botBubble, err.message); }
+}
+sendBtn.onclick = send;
+
+function pollJob(id, bubble){
+  let cancelSent = false;
+  const timer = setInterval(async () => {
+    try{
+      const j = await (await fetch("/api/jobs/" + id)).json();
+      if (j.status === "queued" || j.status === "running"){
+        const label = j.status === "queued" ? "В очереди" : "Генерация SVG";
+        bubble.innerHTML = `<div class="working"><span class="spin"></span><span>${label}… ${fmtTime(j.elapsed)}</span>` +
+          `<button class="btn stopBtn"${cancelSent ? " disabled" : ""}>${cancelSent ? "Останавливаем…" : "■ Стоп"}</button></div>`;
+        if (!cancelSent){
+          bubble.querySelector(".stopBtn").onclick = async ev => {
+            cancelSent = true;
+            ev.target.disabled = true; ev.target.textContent = "Останавливаем…";
+            try{ await fetch(`/api/jobs/${id}/cancel`, {method:"POST"}); }catch(e){}
+          };
+        }
+        scrollBottom();
+      } else if (j.status === "done"){
+        clearInterval(timer); renderResult(bubble, j);
+      } else {
+        clearInterval(timer); renderError(bubble, j.error || "Неизвестная ошибка", j.raw_url);
+      }
+    }catch(e){ /* временный сбой сети — продолжаем опрос */ }
+  }, 1500);
+}
+
+function renderError(bubble, message, rawUrl){
+  bubble.innerHTML = `<div class="note err"><b>Не получилось.</b> ${esc(message)}` +
+    (rawUrl ? ` <a href="${rawUrl}" download>Сырой вывод модели</a>` : "") + `</div>`;
+  scrollBottom();
+}
+
+function renderResult(bubble, j){
+  bubble.innerHTML = `
+    <div class="preview"><a href="${j.svg_url}" target="_blank" title="Открыть в новой вкладке"><img src="${j.svg_url}" alt="SVG результат"></a></div>
+    <div class="metaRow"><span>⏱ <b>${fmtTime(j.elapsed)}</b></span><span>📄 <b>${fmtSize(j.size)}</b></span><span style="color:var(--green-ink)">✔ готово</span></div>
+    <div class="actions">
+      <a class="btn primary" href="${j.download_url}" download>⬇ Скачать SVG</a>
+      <button class="btn codeBtn">&lt;/&gt; Код</button>
+      <a class="btn" href="${j.svg_url}" target="_blank">Открыть</a>
+    </div>
+    ${j.warning ? `<div class="note warn">${esc(j.warning)}</div>` : ""}
+    <div class="codeWrap" hidden>
+      <div class="codeHead">
+        <span style="display:flex;align-items:center"><span class="dots"><i style="background:#F92672"></i><i style="background:#E6DB74"></i><i style="background:#A6E22E"></i></span>result.svg</span>
+        <button class="copyBtn">Копировать</button>
+      </div>
+      <pre><code>Загрузка кода…</code></pre>
+    </div>`;
+  const wrap = bubble.querySelector(".codeWrap"), codeEl = bubble.querySelector("code");
+  let svgText = null;
+  bubble.querySelector(".codeBtn").onclick = async () => {
+    wrap.hidden = !wrap.hidden;
+    if (!wrap.hidden && svgText === null){
+      svgText = await (await fetch(j.svg_url)).text();
+      codeEl.innerHTML = highlightSvg(svgText);
+    }
+    scrollBottom();
+  };
+  bubble.querySelector(".copyBtn").onclick = async () => {
+    if (svgText === null) svgText = await (await fetch(j.svg_url)).text();
+    try { await navigator.clipboard.writeText(svgText); toast("SVG скопирован в буфер"); }
+    catch(e){ toast("Не удалось скопировать"); }
+  };
+  scrollBottom();
+}
+</script>
+</body>
+</html>
